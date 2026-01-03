@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Game Demo Web</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+
+    header {
+      background: #020617;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      color: #38bdf8;
+    }
+
+    .uc {
+      background: #020617;
+      padding: 6px 12px;
+      border-radius: 8px;
+      color: #a78bfa;
+      font-weight: bold;
+    }
+
+    main {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .card {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      color: #38bdf8;
+    }
+
+    .leaderboard-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .leaderboard-item:last-child {
+      border-bottom: none;
+    }
+
+    button {
+      background: #38bdf8;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    input {
+      padding: 10px;
+      width: 100%;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 10px;
+      background: #020617;
+      color: white;
+      border: 1px solid #1e293b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .warning {
+      color: #f87171;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🎮 Game Demo</h1>
+  <div class="uc">UC: <span id="uc">100000</span></div>
+</header>
+
+<main>
+
+  <!-- Profile -->
+  <div class="card">
+    <h2>Profil</h2>
+    <p><strong>Nick:</strong> Ghost</p>
+    <p><strong>Level:</strong> 42</p>
+    <p><strong>Rank:</strong> Diamond</p>
+  </div>
+
+  <!-- Bet -->
+  <div class="card">
+    <h2>Bet (Demo)</h2>
+    <input type="number" id="betAmount" placeholder="Bet miqdorini kiriting">
+    <button onclick="placeBet()">Bet qo‘yish</button>
+    <p class="warning">⚠ Bu demo. Haqiqiy pul ishlatilmaydi.</p>
+  </div>
+
+  <!-- Leaderboard -->
+  <div class="card">
+    <h2>Leaderboard</h2>
+
+    <div class="leaderboard-item">
+      <span>🥇 PlayerOne</span>
+      <span>999 000 UC</span>
+    </div>
+
+    <div class="leaderboard-item">
+      <span>🥈 CyberX</span>
+      <span>750 500 UC</span>
+    </div>
+
+    <div class="leaderboard-item">
+      <span>🥉 Ghost</span>
+      <span>100 000 UC</span>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  Demo loyiha · HTML / CSS / JS · O‘rganish uchun
+</footer>
+
+<script>
+  let uc = 100000;
+
+  function placeBet() {
+    const betInput = document.getElementById("betAmount");
+    const bet = Number(betInput.value);
+
+    if (!bet || bet <= 0) {
+      alert("To‘g‘ri miqdor kiriting");
+      return;
+    }
+
+    if (bet > uc) {
+      alert("UC yetarli emas");
+      return;
+    }
+
+    const win = Math.random() > 0.5;
+
+    if (win) {
+      uc += bet;
+      alert("Yutdingiz! +" + bet + " UC");
+    } else {
+      uc -= bet;
+      alert("Yutqazdingiz! -" + bet + " UC");
+    }
+
+    document.getElementById("uc").innerText = uc.toLocaleString();
+    betInput.value = "";
+  }
+</script>
+
+</body>
+</html>
